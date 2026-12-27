@@ -6,7 +6,9 @@ OUT=os.path.dirname(os.path.abspath(__file__))
 CODE="061f7846dcaf92857760d7e0cfc66608"
 
 # lesson number -> list of (page id, chip name, file)
-OPEN={}
+OPEN={"1A":[("opener","Unit 1 opener","lessons/opener-1.html"),("in-class","Lesson","lessons/class-1a.html")],
+ "1B":[("in-class","Lesson","lessons/class-1b.html")],
+ "1C":[("in-class","Lesson","lessons/class-1c.html")]}
 
 U=[("Cities",["A real buzz about the place","Urban tales","Urban planning"],
     ["City life · Intensifying adverbs and adjectives · Reinforcing, emphasizing and exemplifying a point","Binomials · Urban myths","Urban plans and policies · Passive structures for plans and predictions"]),
@@ -33,7 +35,7 @@ for i,u in enumerate(U,1):
     for j,(t,d) in enumerate(zip(titles,ds)):
         n=f"{i}{'ABC'[j]}" if len(u)==3 else str(i)
         pages=OPEN.get(n,[])
-        for p,name,f in pages: nm[p]=name;extmap[p]=f
+        for p,name,f in pages: nm[p]=name;extmap[f"{n}/{p}"]=f
         ls.append(dict(n=n,t=t,d=d,open=bool(pages),tr="all" if pages else None,pages=[p[0] for p in pages],classic=False))
     units.append(dict(u=str(i),t=u[0],ls=ls))
 
@@ -58,6 +60,7 @@ s=sub(s,'<div id="oldsec" hidden>','<div id="oldsec">')   # all 16 units visible
 s=sub(s,"No assignments yet. Your teacher adds them after the lesson.","No assignments yet. They appear here after each lesson.")
 s=sub(s,'"<p>Your first lesson will appear here.</p>"','"<h2>English for Vale · C1</h2><p>Outcomes Advanced. Your first lesson will appear here.</p>"')
 s=sub(s,"Your teacher hasn\\'t assessed your speaking yet.","No speaking results yet.")
+s=sub(s,"^ge b2 .*in class","^ge c1 .*in class")
 s=sub(s,"Your teacher will set the next date","No fixed time: study when it suits you")
 assert "amara" not in s and "hristmas" not in s, "personal data left"
 open(f"{OUT}/index.html","w",encoding="utf8").write(s)
