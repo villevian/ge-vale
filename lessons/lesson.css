@@ -485,3 +485,6 @@ body.layout-horizontal .work-area-left{top:104px;max-height:calc(100vh - 120px)}
 nav.steps button{flex:none;width:150px!important;height:52px!important;font-size:12.5px}nav.steps button img{width:44px}.band,.band.b2,.band.b3,.band.b4{height:180px;grid-template-columns:1fr}.band figure:nth-child(n+2){display:none}.band.b4{grid-template-columns:1fr 1fr;height:240px}.band.b4 figure:nth-child(n){display:block}.tips .strategy{grid-template-columns:1fr!important}.cred ul{columns:1}.post.sim{grid-template-columns:1fr 1fr}}
 .work-area.one .exercise-card:has(.post),.work-area.one .exercise-card:last-of-type:nth-of-type(odd){grid-column:1/-1}
 nav.steps button span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.band img[alt^="Castle"]{object-position:50% 12%}.band.b1 img[alt^="Castle"]{object-position:50% 8%}
+nav.steps:has(button:only-child){display:none}
+@media(min-width:861px){.hero:has(img[src*="perseus"]){background:#E4D5C9}.hero>img[src*="perseus"]{left:24%;width:50%;object-position:50% 30%!important}}
