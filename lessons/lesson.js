@@ -5,7 +5,7 @@ const norm=s=>(s||"").toLowerCase().replace(/[\u2018\u2019`]/g,"'").replace(/[.,
 const ok=(k,v)=>{const x=norm(v);if(KEY[k].m==="set"){const g=group(k.split("_")[0]);return KEY[k].a.map(norm).includes(x)&&!g.slice(0,g.indexOf(k)).some(q=>norm(el(q).value)===x)}return !!x&&KEY[k].a.some(a=>KEY[k].m==="all"?KEY[k].a.every(b=>x.includes(norm(b))):KEY[k].m==="has"?x.includes(norm(a)):x===norm(a))};
 const el=k=>document.querySelector('.g[data-k="'+k+'"]'),group=p=>Object.keys(KEY).filter(k=>k.startsWith(p+"_")),words=v=>(v||"").trim().split(/\s+/).filter(Boolean).length;
 const mw=k=>A(".g").filter(x=>x.dataset.k===k||x.dataset.k.startsWith(k+"_")).reduce((n,x)=>n+words(x.value),0);
-const grow=t=>{t.style.height="auto";t.style.height=Math.max(80,t.scrollHeight+3)+"px"};
+const grow=t=>{t.style.height="auto";t.style.height=Math.max(t.classList.contains("one")?46:80,t.scrollHeight+3)+"px"};
 function collect(){const a={};A(".g[data-k]").forEach(x=>a[x.dataset.k]=x.value);A("input[type=checkbox][data-k]").forEach(x=>a[x.dataset.k]=x.checked?"1":"");a._state=JSON.stringify(state);return a}
 function scores(){const r={};for(const k in KEY){const p=k.split("_")[0];r[p]=r[p]||[0,0];r[p][1]++;if(!state.shown[p]?ok(k,el(k).value):(state.shown[p][k]===1))r[p][0]++}const o={};for(const p in r)o[p]=r[p].join("/");return o}
 function status(t,c=""){$("st").textContent=t;$("st").className="st "+c}
