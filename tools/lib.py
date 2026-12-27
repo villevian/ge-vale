@@ -4,6 +4,7 @@ from photos import img,url,credits,USED,P
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","lessons","")
 CODE="061f7846dcaf92857760d7e0cfc66608"
 H={};HINT={}
+SHORT={"Reinforcing, emphasizing and exemplifying a point":"Making a point","Intensifying adverbs and adjectives":"Intensifiers","Two conversations about cities":"Two conversations","Passive structures for plans and predictions":"Passive for plans","Folklore, rumours and derelict buildings":"Folklore and rumours"}
 def reset(): H.clear();HINT.clear();USED.clear()
 def key(k,a,hint,mode="eq",show=None): H[k]={"a":a,"m":mode,"s":show or a[0]};HINT[k]=hint
 def inp(k,w=200,lab="answer"): return f'<input class="g" data-k="{k}" style="width:{w}px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="{lab}">'
@@ -42,7 +43,7 @@ def build(m,S,V,out):
         p=re.split(r'<p class="ins"><b class="x">([^<]+)</b>(.*?)</p>',b,flags=re.S);o=p[0]
         for n,t,c in zip(p[1::3],p[2::3],p[3::3]): o+=f'<article class="exercise-card"><div class="ex-head"><span class="ex-num">{n}</span><div class="ex-instr">{t}</div></div>{c}</article>'
         return o
-    nav="".join(f'<button type="button" data-s="{i}" aria-label="Step {i}: {html.escape(s[1])}">{thumb(s[4],m)}<span><small>{i}</small>{html.escape(s[1])}</span></button>' for i,s in enumerate(S,1));secs=""
+    nav="".join(f'<button type="button" data-s="{i}" aria-label="Step {i}: {html.escape(s[1])}">{thumb(s[4],m)}<span><small>{i}</small>{html.escape(SHORT.get(s[1],s[1]))}</span></button>' for i,s in enumerate(S,1));secs=""
     for i,(kind,t,lf,b,ph) in enumerate(S,1):
         foot='<div id="warn" class="warn" hidden></div><button class="btn btn-primary" type="button" id="submit">Finish the lesson</button><div class="done" id="done" hidden>Done ✓ Everything is saved.</div>' if i==len(S) else f'<button class="btn btn-primary" type="button" data-next="{i+1}">Next step: {S[i][1]} →</button>'
         l=f'<div class="work-area-left">{lf}</div>' if lf else ''
